@@ -1,0 +1,128 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: #151515;
+    font-family: 'Poppins', sans-serif;
+}
+
+
+.container {
+    width: 350px;
+    padding: 11px;
+    background: #252525;
+    border-radius: 23px;
+    box-shadow: 0 10px 35px rgb(0, 0, 0, 0.5);
+}
+
+.screen {
+    height: 120px;
+    background: #171717;
+    border-radius: 20px;
+    margin-bottom: 18px;
+    padding: 12px;
+    flex-direction: column;
+    /*for vertical direction */
+    justify-content: space-between;
+    /*available space items ke beechme distribute ho jaayegi  */
+    align-items: flex-end;
+    /*taaki sab right side me chala jaaye means end par  */
+    overflow: hidden;
+    /*conatiner ke baahar text jaaye to usko hide krna  */
+}
+
+.prev-calculations {
+    color: #888;
+    font-size: 17px;
+
+}
+
+.main-screen {
+    color: white;
+    font-size: 35px;
+    font-weight: bold;
+}
+
+.lines {
+    display: grid;
+    /*parent elementpar lagaya hai buttons ke liye */
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    /*grid item k beech ki spacing*/
+    margin-bottom: 10px;
+    /*lines div ke neeche 10px ka margin*/
+}
+
+.btn,
+.lines button {
+    height: 60px;
+    border: none;
+    border-radius: 12px;
+    background: #3a3a3a;
+    color: white;
+    font-size: 20px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease; /*to make hover effects and click effects smooth tansitions*/
+}
+
+.lines button:hover
+{
+    background: #555;
+    transform: translateY(-2px);
+}
+.lines button:active {
+    transform: scale(0.93);
+}
+
+/* AC Button */
+.lines button.ac {
+    background: #d9534f;
+}
+
+.lines button.ac:hover {
+    background: #ff6666;
+    transform: translateY(-2px);
+}
+
+.lines button.ac:active {
+    transform: scale(0.93);
+}
+
+/* Operators */
+
+[data-operator] {
+    background: #ff9500 !important; /*to give priority , means chahe css ka koi bhi property aaye lekin isnki properties yehi rehni chahiye */
+    color: white;
+}
+
+[data-operator]:hover {
+    background: #ffaa33 !important;
+}
+
+/* Delete Button */
+
+[data-delete] {
+    background: #555 !important;
+}
+
+/* Responsive */
+
+@media (max-width: 400px) {
+    .container {
+        width: 90%;
+        padding: 15px;
+    }
+
+    .lines button {
+        height: 55px;
+        font-size: 18px;
+    }
+}
